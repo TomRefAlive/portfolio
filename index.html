@@ -246,7 +246,7 @@
           <div class="op-clip" data-yt="" data-title="Reel"></div>
           <div class="op-clip" data-yt="" data-title="Promo"></div>
           <div class="op-name">
-            <p class="hero-eyebrow">Photographer · Videomaker · 3D Artist</p>
+            <p class="hero-eyebrow">Photographer · Videomaker · Athlete</p>
             <h1 class="hero-name">Tomáš Mašek</h1>
           </div>
         </div>
@@ -287,7 +287,7 @@
     <div class="panel-box sheet">
       <button class="panel-close" aria-label="Close">×</button>
       <header class="sheet-head">
-        <p class="sheet-class">Creator · Photographer · Videomaker · 3D Artist</p>
+        <p class="sheet-class">Creator · Photographer · Videomaker · Athlete</p>
         <h2>Tomáš Mašek</h2>
         <p class="sheet-sub">Prague, Czech Republic</p>
       </header>
@@ -300,7 +300,7 @@
             <a href="video.html" class="area"><span>Video</span><i>↗</i></a>
             <a href="3d.html" class="area"><span>3D</span><i>↗</i></a>
             <a href="fitness.html" class="area"><span>Fitness</span><i>↗</i></a>
-            <a href="extra.html" class="area"><span>Wood Working</span><i>↗</i></a>
+          <!--  <a href="extra.html" class="area"><span>Wood Working</span><i>↗</i></a> -->
           </div>
         </section>
 
@@ -397,7 +397,7 @@
       var lv = Math.max(0, Math.min(10, parseInt(st.dataset.level, 10) || 0));
       var bar = st.querySelector('.stat-bar');
       for (var i = 1; i <= 10; i++) { var b = document.createElement('b'); if (i <= lv) b.className = 'on'; bar.appendChild(b); }
-      st.querySelector('.stat-lvl').textContent = 'LVL ' + lv;
+    <!--  st.querySelector('.stat-lvl').textContent = 'LVL ' + lv; -->
       st.setAttribute('aria-label', st.querySelector('.stat-name').textContent + ' level ' + lv + ' of 10');
     });
     (function () {
