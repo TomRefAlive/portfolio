@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tomáš Mašek — Fotograf, videomaker a 3D artist | Praha</title>
@@ -9,7 +8,6 @@
   <link rel="canonical" href="https://tomas-masek.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a0a0a">
-  <link rel="icon" href="/images/favicon.png" type="image/png">
 
   <!-- Open Graph / sdileni odkazu -->
   <meta property="og:type" content="website">
@@ -31,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Anton&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/images/favicon.png" type="image/png">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,248 +76,344 @@
   ]
 }
   </script>
+
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    .op { position: relative; height: 100vh; height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+    .op-bg { position: absolute; inset: 0; z-index: 0; background: #0a0a0a; }
+    .op-bg img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-focus); opacity: .7; display: block; }
+    .op-bg::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,10,.35) 0%, rgba(10,10,10,.05) 35%, rgba(10,10,10,.65) 70%, rgba(10,10,10,.95) 100%); }
+    .op-main { position: relative; z-index: 2; flex: 1; min-height: 0; display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 340px); gap: 16px; padding: 84px 40px 24px; }
+    .op-left { min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+    .op-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; flex: none; }
+    .op-tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 12px 18px; min-height: 76px;
+      border: 1px solid var(--border); background: rgba(17,17,17,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      color: #fff; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+    .op-tile:hover { background: rgba(255,255,255,.12); border-color: var(--pill-border-hover); transform: translateY(-3px); }
+    .op-tile-title { font-family: 'Anton', sans-serif; font-size: 24px; letter-spacing: .02em; text-transform: uppercase; line-height: 1.1; }
+    .op-tile-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .op-tile:hover .op-tile-meta { color: #fff; }
+    .op-tile-soon { cursor: default; opacity: .75; }
+    .op-tile-soon:hover { background: rgba(17,17,17,.72); border-color: var(--border); transform: none; }
+    .op-tile-soon:hover .op-tile-meta { color: var(--muted); }
+
+    /* zona videi — rozlozeni podle poctu klipu; jmeno je vzdy posledni bunka dole vlevo */
+    .op-zone { flex: 1; min-height: 0; display: grid; gap: 12px; grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; }
+    .op-zone[data-n="2"] { grid-template-rows: minmax(0,2fr) minmax(0,1fr) auto; }
+    .op-zone[data-n="3"] { grid-template-columns: 2fr 1fr; grid-template-rows: minmax(0,2fr) minmax(0,1fr) auto; }
+    .op-zone[data-n="3"] .op-clip:nth-child(3) { grid-column: 2; grid-row: 1 / -1; }
+    .op-zone[data-n="4"], .op-zone[data-n="5"] { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr) auto; }
+    .op-zone[data-n="4"] .op-clip:first-child, .op-zone[data-n="5"] .op-clip:first-child { grid-row: 1 / span 2; }
+    .op-name { grid-column: 1; grid-row: -2 / -1; align-self: end; padding: 4px 2px 0; }
+    .op-name .hero-eyebrow { margin-bottom: 0; }
+    .op-name .hero-name { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(30px, 4.2vw, 60px); line-height: 1; letter-spacing: .02em; margin: .4em 0 0; white-space: nowrap; }
+    .op-clip { position: relative; min-height: 0; min-width: 0; overflow: hidden; border: 1px solid var(--border); background: rgba(10,10,10,.4); }
+    .op-clip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
+    .op-play { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; border: 0; color: #fff; cursor: pointer; }
+    .op-play span { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--pill-border-hover); background: rgba(10,10,10,.5);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; padding-left: 4px; transition: background .2s, transform .2s; }
+    .op-clip:not(:first-child) .op-play span { width: 44px; height: 44px; font-size: 14px; }
+    .op-play:hover span { background: rgba(255,255,255,.18); transform: scale(1.06); }
+    .op-play em { font-style: normal; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+
+
+    .op-side { min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+    .op-photo { flex: none; aspect-ratio: 1 / 1; max-height: 34%; width: 100%; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+    .op-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+    .op-desc { flex: 1; min-height: 0; overflow: auto; padding: 18px; border: 1px solid var(--border); background: rgba(17,17,17,.72);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .op-desc p { color: rgba(255,255,255,.78); font-size: 13.5px; line-height: 1.6; margin-bottom: 10px; }
+    .op-more { display: inline-block; margin-top: 4px; color: #fff; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
+    .op-more:hover { border-color: #fff; }
+
+    /* character sheet */
+    .panel-box.sheet { width: min(1040px, 100%); padding: 48px; }
+    .sheet-body { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.5fr); gap: 48px; align-items: start; }
+    .sheet-body .sheet-sec { margin-bottom: 0; }
+    .sheet-body .areas { grid-template-columns: 1fr; }
+    .stat-group { margin-bottom: 22px; }
+    .stat-group:last-child { margin-bottom: 0; }
+    .stat-group h4 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+    .sheet-head { padding-right: 44px; }
+    .sheet-class { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .sheet-head h2 { margin: 0 0 4px; font-size: 56px; line-height: 1; }
+    .sheet-sub { color: var(--muted); font-size: 14px; margin-bottom: 36px; }
+    .sheet-sec { margin-bottom: 28px; }
+    .sheet-sec:last-child { margin-bottom: 0; }
+    .sheet-title { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+      padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .area { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--border); background: rgba(255,255,255,.03);
+      color: #fff; text-decoration: none; font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: .02em; text-transform: uppercase; transition: background .2s, border-color .2s; }
+    a.area:hover { background: rgba(255,255,255,.1); border-color: var(--pill-border-hover); }
+    .area i { font-style: normal; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--muted); }
+    .stats { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .stat { display: grid; grid-template-columns: 150px 1fr 54px; align-items: center; gap: 14px; }
+    .stat-name { font-size: 14px; }
+    .stat-bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+    .stat-bar b { height: 10px; background: rgba(255,255,255,.1); transition: background .3s; }
+    .stat-bar b.on { background: #fff; }
+    .stat-lvl { text-align: right; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+    @media (max-width: 800px) { .sheet-body { grid-template-columns: 1fr; gap: 28px; } .sheet-body .areas { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); } }
+    @media (max-width: 700px) { .panel-box.sheet { padding: 28px 20px; } .area { padding: 12px; font-size: 16px; } .stat { grid-template-columns: 96px 1fr 44px; gap: 10px; } .sheet-head h2 { font-size: 34px; } }
+    .op-desc h2 { font-size: 26px; line-height: 1.1; margin: 0 0 12px; }
+    .op-desc .lang-toggle { margin-bottom: 12px; }
+    .op-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 14px 40px; border-top: 1px solid var(--border); background: rgba(10,10,10,.8); font-size: 13px; }
+    .op-bar-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .op-pill { display: inline-flex; align-items: center; padding: 7px 16px; border-radius: 100px; background: #fff; color: #0a0a0a;
+      border: 1px solid rgba(0,0,0,.5); font: 500 12px 'Inter', sans-serif; text-decoration: none; cursor: pointer; transition: opacity .18s; }
+    .op-pill:hover { opacity: .85; }
+    .op-copy { color: var(--muted); }
+
+    /* About / Contact panel (obsah zustava v DOM kvuli SEO) */
+    .panel { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px;
+      background: rgba(0,0,0,.75); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .panel.open { display: flex; }
+    .panel-box { position: relative; width: min(920px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface);
+      border: 1px solid var(--border); padding: 40px; }
+    .panel-box.narrow { width: min(560px, 100%); }
+    .panel-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--pill-border);
+      background: transparent; color: #fff; font-size: 18px; cursor: pointer; }
+    .panel-close:hover { background: rgba(255,255,255,.1); }
+    .panel .about-grid { gap: 40px; }
+    .panel .about-image-wrap { max-width: 300px; max-height: 380px; margin-left: auto; overflow: hidden; }
+    .panel .about-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .panel .about-text h2 { margin-bottom: 20px; }
+    .lang-toggle { display: flex; gap: 8px; margin-bottom: 20px; }
+    .lang-btn { padding: 6px 16px; border: 1px solid rgba(255,255,255,.35); border-radius: 100px; background: transparent; color: #fff;
+      font-size: 12px; font-family: 'Inter', sans-serif; cursor: pointer; }
+    .lang-btn.active { background: #fff; color: #0a0a0a; border-color: #fff; }
+    .copy-email-btn { width: 100%; text-align: left; border: 0; cursor: pointer; color: #fff; font: inherit; }
+
+    @media (max-width: 900px) { .op-tile { padding: 10px 10px; } .op-tile-title { font-size: 17px; } }
+    @media (max-width: 700px) {
+      .op-main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; padding: 68px 16px 12px; gap: 10px; }
+      .op-left { gap: 10px; }
+      .op-tiles { gap: 6px; }
+      .op-tile { min-height: 44px; padding: 8px 6px; align-items: center; justify-content: center; }
+      .op-tiles { gap: 4px; }
+      .op-tile { padding: 8px 2px; }
+      .op-tile-title { font-size: 12.5px; letter-spacing: 0; }
+      .op-tile-meta { display: none; }
+      .op-zone { gap: 8px; }
+      .op-name .hero-eyebrow { font-size: 10px; }
+      .op-name .hero-name { font-size: 32px; }
+      .op-side { flex-direction: row; gap: 10px; height: 34vh; max-height: 300px; }
+      .op-photo { flex: 0 0 34%; max-height: none; aspect-ratio: auto; height: 100%; }
+      .op-desc { padding: 12px; }
+      .op-desc p { font-size: 12px; line-height: 1.5; margin-bottom: 8px; }
+      .op-desc h2 { font-size: 20px; margin-bottom: 8px; }
+      .op-bar { padding: 10px 16px; }
+      .op-copy { display: none; }
+      .panel-box { padding: 28px 20px; }
+      .panel .about-grid { grid-template-columns: 1fr; }
+      .panel .about-image-wrap { margin: 0 auto; max-width: 220px; order: -1; }
+    }
+    @media (max-height: 640px) and (min-width: 701px) { .op-name .hero-name { font-size: 34px; } }
+  </style>
 </head>
 <body>
 
   <nav>
     <a href="index.html" class="nav-logo">Tomáš Mašek</a>
     <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About me</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about" data-open="about">About me</a></li>
+      <li><a href="#contact" data-open="contact">Contact</a></li>
     </ul>
   </nav>
 
-  <section class="hero">
-    <div class="hero-bg">
-  <img src="images/hero-bg.webp" alt="">
-    </div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">Photographer · Videomaker · 3D Artist</p>
-      <h1 class="hero-name">Tomáš Mašek</h1>
-    </div>
-    <div class="hero-cutout">
-      <!-- <img src="images/hero-cutout.png" alt=""> -->
-    </div>
-    <div class="hero-scroll">Scroll</div>
-  </section>
+  <main class="op">
+    <div class="op-bg"><img src="images/hero-bg.webp" alt="" fetchpriority="high"></div>
 
-  <section class="section" id="work">
-    <p class="section-label">Work</p>
-    <div class="cat-grid">
-
-      <a href="foto.html" class="cat-card foto">
-        <div class="cat-card-bg">
-          <!-- <img src="images/cover-foto.jpg" alt="Photography"> -->
+    <div class="op-main">
+      <div class="op-left">
+        <div class="op-tiles" id="work">
+          <a href="foto.html" class="op-tile"><span class="op-tile-title">Photo</span><span class="op-tile-meta"><span>3 projects</span><span>↗</span></span></a>
+          <a href="video.html" class="op-tile"><span class="op-tile-title">Video</span><span class="op-tile-meta"><span>3 projects</span><span>↗</span></span></a>
+          <a href="3d.html" class="op-tile"><span class="op-tile-title">3D</span><span class="op-tile-meta"><span>8 projects</span><span>↗</span></span></a>
+          <a href="blog.html" class="op-tile"><span class="op-tile-title">Blog</span><span class="op-tile-meta"><span>1 post</span><span>↗</span></span></a>
+          <a href="fitness.html" class="op-tile"><span class="op-tile-title">Fitness</span><span class="op-tile-meta"><span>coming soon</span><span>↗</span></span></a>
+          <a href="extra.html" class="op-tile"><span class="op-tile-title">Extra</span><span class="op-tile-meta"><span>2 projects</span><span>↗</span></span></a>
         </div>
-        <div class="cat-card-overlay"></div>
-        <div class="cat-card-body">
-          <span class="cat-card-title">Photo</span>
-          <div class="cat-card-meta">
-            <span class="cat-card-count">2 projects</span>
-            <span class="cat-card-arrow">↗</span>
+
+        <!-- ZONA VIDEI: kolik je uvnitr .op-clip, tak se rozlozeni samo prizpusobi (1, 2, 3, 4+).
+             Prvni je vzdy nejvetsi. Video pridas tak, ze zkopirujes jeden <div class="op-clip"> a vlozis YouTube ID do data-yt. -->
+        <div class="op-zone" id="zone">
+          <div class="op-clip" data-yt="" data-title="Reel"></div>
+          <div class="op-clip" data-yt="" data-title="Promo"></div>
+          <div class="op-name">
+            <p class="hero-eyebrow">Photographer · Videomaker · 3D Artist</p>
+            <h1 class="hero-name">Tomáš Mašek</h1>
           </div>
         </div>
-      </a>
-
-      <a href="video.html" class="cat-card video">
-        <div class="cat-card-bg">
-          <!-- <img src="images/cover-video.jpg" alt="Video"> -->
-        </div>
-        <div class="cat-card-overlay"></div>
-        <div class="cat-card-body">
-          <span class="cat-card-title">Video</span>
-          <div class="cat-card-meta">
-            <span class="cat-card-count">3 projects</span>
-            <span class="cat-card-arrow">↗</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="3d.html" class="cat-card three">
-        <div class="cat-card-bg">
-          <!-- <img src="images/cover-3d.jpg" alt="3D"> -->
-        </div>
-        <div class="cat-card-overlay"></div>
-        <div class="cat-card-body">
-          <span class="cat-card-title">3D</span>
-          <div class="cat-card-meta">
-            <span class="cat-card-count">8 projects</span>
-            <span class="cat-card-arrow">↗</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="blog.html" class="cat-card blog-tile">
-        <div class="cat-card-bg">
-          <!-- <img src="images/cover-blog.jpg" alt="Blog"> -->
-        </div>
-        <div class="cat-card-overlay"></div>
-        <div class="cat-card-body">
-          <span class="cat-card-title">Blog</span>
-          <div class="cat-card-meta">
-            <span class="cat-card-count">1 project</span>
-            <span class="cat-card-arrow">↗</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="extra.html" class="cat-card extra">
-        <div class="cat-card-bg">
-          <!-- <img src="images/cover-extra.jpg" alt="extra"> -->
-        </div>
-        <div class="cat-card-overlay"></div>
-        <div class="cat-card-body">
-          <span class="cat-card-title">Extra</span>
-          <div class="cat-card-meta">
-            <span class="cat-card-count">2 projects</span>
-            <span class="cat-card-arrow">↗</span>
-          </div>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <p class="section-label">About me</p>
-    <div class="about-grid">
-      <div class="about-text">
-        <h2>Hi,<br>I'm Tomáš.</h2>
-
-        <div class="lang-toggle">
-          <button class="lang-btn active" onclick="setLang(this, 'en')">EN</button>
-          <button class="lang-btn" onclick="setLang(this, 'cz')">CZ</button>
-        </div>
-
-        <p data-lang="en">I work across photography, video, and 3D. Beyond that — fitness, a healthy lifestyle, and reading that actually improves how I think: stoicism, practical philosophy. I also enjoy working with my hands — woodworking, fixing and building things. Creating, in some form, is a constant.</p>
-        <p data-lang="cz" style="display:none">Věnuji se fotografii, videu a 3D. Kromě toho mě baví fitness, zdravý životní styl a čtení, které mě skutečně posouvá dál — stoicismus, praktická filozofie. Rád pracuji i rukama — woodworking, opravy a stavění věcí. Tvorba je v nějaké podobě stálou součástí mého života.</p>
-
-        <p data-lang="en">Based in Prague, Czech Republic. My interests run wide — from the adrenaline of training to the calm focus of woodworking.</p>
-        <p data-lang="cz" style="display:none">Žiji v Praze. Moje zájmy jsou pestré — od adrenalinu z tréninku až po klid při práci se dřevem.</p>
-
-        <ul class="skills-list">
-          <li>Photography</li>
-          <li>Video</li>
-          <li>Blender</li>
-          <li>DaVinci Resolve</li>
-          <li>Creativity</li>
-          <li>Wood working</li>
-        </ul>
       </div>
-      <div class="about-image-wrap">
-        <img src="images/portrait-1.jpg" alt="Tomáš Mašek">
+
+      <aside class="op-side">
+        <figure class="op-photo">
+          <img src="images/portrait-1.jpg" alt="Portrait of Tomáš Mašek, photographer and videomaker from Prague" fetchpriority="high">
+        </figure>
+        <div class="op-desc">
+          <h2>Hi, I'm Tomáš.</h2>
+          <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang(this, 'en')">EN</button>
+            <button class="lang-btn" onclick="setLang(this, 'cz')">CZ</button>
+          </div>
+          <p data-lang="en">I work across photography, video, and 3D. Beyond that — fitness, a healthy lifestyle, and reading that actually improves how I think: stoicism, practical philosophy. I also enjoy working with my hands — woodworking, fixing and building things. Creating, in some form, is a constant.</p>
+          <p data-lang="cz" lang="cs" style="display:none">Věnuji se fotografii, videu a 3D. Kromě toho mě baví fitness, zdravý životní styl a čtení, které mě skutečně posouvá dál — stoicismus, praktická filozofie. Rád pracuji i rukama — woodworking, opravy a stavění věcí. Tvorba je v nějaké podobě stálou součástí mého života.</p>
+          <p data-lang="en">Based in Prague, Czech Republic. My interests run wide — from the adrenaline of training to the calm focus of woodworking.</p>
+          <p data-lang="cz" lang="cs" style="display:none">Žiji v Praze. Moje zájmy jsou pestré — od adrenalinu z tréninku až po klid při práci se dřevem.</p>
+          <a href="#about" data-open="about" class="op-more">More about me →</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="op-bar">
+      <div class="op-bar-links">
+        <a href="mailto:tomas.masek.2002@proton.me" class="op-pill">tomas.masek.2002@proton.me</a>
+        <button type="button" class="op-pill" data-email="tomas.masek.2002@proton.me" onclick="copyEmail(this)">Copy email</button>
+        <a href="https://www.instagram.com/creator_tomasm/" target="_blank" rel="noopener" class="op-pill">Instagram</a>
+        <a href="https://www.behance.net/tomasmasek" target="_blank" rel="noopener" class="op-pill">Behance</a>
+        <a href="https://www.linkedin.com/in/tomas-masek/" target="_blank" rel="noopener" class="op-pill">LinkedIn</a>
+      </div>
+      <span class="op-copy">© 2026 Tomáš Mašek</span>
+    </div>
+  </main>
+
+  <div class="panel" id="panel-about" role="dialog" aria-modal="true" aria-label="About me">
+    <div class="panel-box sheet">
+      <button class="panel-close" aria-label="Close">×</button>
+      <header class="sheet-head">
+        <p class="sheet-class">Creator · Photographer · Videomaker · 3D Artist</p>
+        <h2>Tomáš Mašek</h2>
+        <p class="sheet-sub">Prague, Czech Republic</p>
+      </header>
+
+      <div class="sheet-body">
+        <section class="sheet-sec">
+          <h3 class="sheet-title">Areas</h3>
+          <div class="areas">
+            <a href="foto.html" class="area"><span>Photo</span><i>↗</i></a>
+            <a href="video.html" class="area"><span>Video</span><i>↗</i></a>
+            <a href="3d.html" class="area"><span>3D</span><i>↗</i></a>
+            <a href="fitness.html" class="area"><span>Fitness</span><i>↗</i></a>
+            <a href="extra.html" class="area"><span>Wood Working</span><i>↗</i></a>
+          </div>
+        </section>
+
+        <section class="sheet-sec">
+          <h3 class="sheet-title">Skills</h3>
+          <!-- Kategorie: kazda .stat-group ma nazev. data-level = 1 az 10. Dalsi kategorii pridas zkopirovanim celeho .stat-group. -->
+          <div class="stat-group">
+            <h4>Video</h4>
+            <ul class="stats">
+              <li class="stat" data-level="8"><span class="stat-name">DaVinci Resolve</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="9"><span class="stat-name">Premiere Pro</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="6"><span class="stat-name">After Effects</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              
+            </ul>
+          </div>
+          <div class="stat-group">
+            <h4>3D</h4>
+            <ul class="stats">
+              <li class="stat" data-level="7"><span class="stat-name">Blender</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+            </ul>
+          </div>
+          <div class="stat-group">
+            <h4>Photo &amp; Design</h4>
+            <ul class="stats">
+              <li class="stat" data-level="6"><span class="stat-name">Adobe</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="3"><span class="stat-name">ArtCraft</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="5"><span class="stat-name">Photoshop</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="6"><span class="stat-name">Affinity</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="6"><span class="stat-name">Darktable</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="5"><span class="stat-name">GIMP</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+              <li class="stat" data-level="5"><span class="stat-name">Inkscape</span><span class="stat-bar"></span><span class="stat-lvl"></span></li>
+
+
+            </ul>
+          </div>
+        </section>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="contact">
-    <div class="contact-inner">
-      <h2>Socials:<br></h2>
-      <p>You can contact me or visit my social profiles.</p>
-      <div class="contact-links">
-        
-        <a href="mailto:tomas.masek.2002@proton.me" class="contact-link">
-          tomas.masek.2002@proton.me
-          <span>Proton mail →</span>
-        </a>
-
-        <button type="button" class="contact-link copy-email-btn" onclick="copyEmail(this)" data-email="tomas.masek.2002@proton.me">
-          <span class="copy-label">Copy email address</span>
-          <span>Copy →</span>
-        </button>
-
-        <a href="https://www.instagram.com/creator_tomasm/" target="_blank" class="contact-link">
-          @creator_tomasm
-          <span>Instagram →</span>
-        </a>
-        <a href="https://www.behance.net/tomasmasek" target="_blank" class="contact-link">
-          Behance - "Old portfolio"
-          <span>Behance →</span>
-        </a>
-        
-        <a href="https://www.linkedin.com/in/tomas-masek/" target="_blank" class="contact-link">
-          LinkedIn - tomas-masek
-          <span>LinkedIn →</span>
-        </a>
+  <div class="panel" id="panel-contact" role="dialog" aria-modal="true" aria-label="Contact">
+    <div class="panel-box narrow">
+      <button class="panel-close" aria-label="Close">×</button>
+      <div class="contact-inner">
+        <h2>Let's work<br>together.</h2>
+        <p>Have a project, an idea, or just want to say hello — reach out.</p>
+        <div class="contact-links">
+          <a href="mailto:tomas.masek.2002@proton.me" class="contact-link">tomas.masek.2002@proton.me<span>Proton mail →</span></a>
+          <button type="button" class="contact-link copy-email-btn" onclick="copyEmail(this)" data-email="tomas.masek.2002@proton.me"><span class="copy-label">Copy email address</span><span>Copy →</span></button>
+          <a href="https://www.instagram.com/creator_tomasm/" target="_blank" rel="noopener" class="contact-link">@creator_tomasm<span>Instagram →</span></a>
+          <a href="https://www.behance.net/tomasmasek" target="_blank" rel="noopener" class="contact-link">Behance - "Old portfolio"<span>Behance →</span></a>
+          <a href="https://www.linkedin.com/in/tomas-masek/" target="_blank" rel="noopener" class="contact-link">LinkedIn - tomas-masek<span>LinkedIn →</span></a>
+        </div>
       </div>
     </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Tomáš Mašek</span>
-  </footer>
-
-
-  <style>
-    .cat-card.blog-tile .cat-card-bg {
-      background: linear-gradient(135deg, #14161a, #1f2228);
-    }
-
-    .about-text h2 {
-      margin-bottom: 28px;
-    }
-
-    .blog-empty {
-      color: var(--muted, rgba(255,255,255,0.45));
-      font-size: 14px;
-    }
-
-    .about-image-wrap {
-      max-width: 380px;
-      max-height: 480px;
-      margin-left: auto;
-    }
-
-
-    .lang-toggle {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .lang-btn {
-      padding: 6px 16px;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 100px;
-      background: transparent;
-      color: #fff;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: background 0.18s;
-    }
-
-    .lang-btn:hover { background: rgba(255,255,255,0.08); }
-    .lang-btn.active { background: #fff; color: #0a0a0a; border-color: #fff; }
-
-    .copy-email-btn {
-      width: 100%;
-      border: none;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      text-align: left;
-    }
-  </style>
+  </div>
 
   <script>
     function setLang(btn, lang) {
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('[data-lang]').forEach(el => {
-        el.style.display = el.dataset.lang === lang ? '' : 'none';
-      });
+      document.querySelectorAll('[data-lang]').forEach(el => { el.style.display = el.dataset.lang === lang ? '' : 'none'; });
     }
     function copyEmail(btn) {
-      const email = btn.dataset.email;
-      navigator.clipboard.writeText(email).then(() => {
-        const label = btn.querySelector('.copy-label');
-        const original = label.textContent;
-        label.textContent = 'Copied!';
-        setTimeout(() => { label.textContent = original; }, 2000);
-      });
+      var email = btn.dataset.email;
+      var label = btn.querySelector('.copy-label') || btn;
+      var old = label.textContent;
+      var done = function () { label.textContent = 'Copied ✓'; setTimeout(function () { label.textContent = old; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(email).then(done, done); }
+      else { var t = document.createElement('textarea'); t.value = email; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); done(); }
     }
+    (function () {
+      var zone = document.getElementById('zone');
+      var clips = zone.querySelectorAll('.op-clip');
+      zone.dataset.n = clips.length;
+      clips.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'op-play';
+        b.setAttribute('aria-label', 'Play ' + c.dataset.title);
+        b.innerHTML = '<span>\u25B6</span><em></em>';
+        b.querySelector('em').textContent = c.dataset.title;
+        c.appendChild(b);
+        b.addEventListener('click', function () {
+          var id = c.dataset.yt;
+          if (!id) { b.querySelector('em').textContent = c.dataset.title + ' \u2014 coming soon'; return; }
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = c.dataset.title;
+          c.appendChild(f);
+        });
+      });
+    })();
+    document.querySelectorAll('.stat').forEach(function (st) {
+      var lv = Math.max(0, Math.min(10, parseInt(st.dataset.level, 10) || 0));
+      var bar = st.querySelector('.stat-bar');
+      for (var i = 1; i <= 10; i++) { var b = document.createElement('b'); if (i <= lv) b.className = 'on'; bar.appendChild(b); }
+      st.querySelector('.stat-lvl').textContent = 'LVL ' + lv;
+      st.setAttribute('aria-label', st.querySelector('.stat-name').textContent + ' level ' + lv + ' of 10');
+    });
+    (function () {
+      var panels = { about: document.getElementById('panel-about'), contact: document.getElementById('panel-contact') };
+      function closeAll() { Object.values(panels).forEach(function (p) { p.classList.remove('open'); }); }
+      function open(k) { closeAll(); panels[k].classList.add('open'); }
+      document.querySelectorAll('[data-open]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); open(a.dataset.open); });
+      });
+      Object.values(panels).forEach(function (p) {
+        p.addEventListener('click', function (e) { if (e.target === p || e.target.classList.contains('panel-close')) closeAll(); });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+      if (location.hash === '#about') open('about');
+      if (location.hash === '#contact') open('contact');
+    })();
   </script>
 </body>
 </html>

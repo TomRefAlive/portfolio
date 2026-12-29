@@ -3,11 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Short documentary — Tomáš Mašek</title>
+
+  <!--
+    ŠABLONA: video projekt. Zkopíruj do projects/video/NAZEV/NAZEV.html
+    1) Přepiš všechny zástupné texty: NAZEV, TITULEK, POPIS, VIDEO_ID, YYYY-MM-DD, Mon D, YYYY
+    2) SMAŽ řádek s noindex hned pod tímto komentářem (jinak se stránka nezobrazí v Googlu)
+    3) Přidej kartu do video.html a adresu do sitemap.xml
+  -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>TITULEK — Video | Tomáš Mašek</title>
+  <meta name="description" content="POPIS (1–2 věty, do cca 155 znaků)">
+  <link rel="canonical" href="https://tomas-masek.com/projects/video/NAZEV/NAZEV.html">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Open Graph / sdileni odkazu -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tomáš Mašek">
+  <meta property="og:title" content="TITULEK — Video | Tomáš Mašek">
+  <meta property="og:description" content="POPIS (1–2 věty, do cca 155 znaků)">
+  <meta property="og:url" content="https://tomas-masek.com/projects/video/NAZEV/NAZEV.html">
+  <meta property="og:image" content="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TITULEK — Video | Tomáš Mašek">
+  <meta name="twitter:description" content="POPIS (1–2 věty, do cca 155 znaků)">
+  <meta name="twitter:image" content="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Anton&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tomas-masek.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Video", "item": "https://tomas-masek.com/video.html"},
+          {"@type": "ListItem", "position": 3, "name": "TITULEK", "item": "https://tomas-masek.com/projects/video/NAZEV/NAZEV.html"}
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "TITULEK",
+        "description": "POPIS",
+        "thumbnailUrl": ["https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg"],
+        "uploadDate": "YYYY-MM-DD",
+        "embedUrl": "https://www.youtube.com/embed/VIDEO_ID",
+        "author": {"@id": "https://tomas-masek.com/#person"}
+      }
+    ]
+  }
+  </script>
   <style>
-     .project-header {
+    .project-header {
       padding: 150px 40px 48px;
       max-width: 900px;
     }
@@ -78,6 +133,7 @@
       margin: 0 40px 80px;
       position: relative;
       aspect-ratio: 16/9;
+      max-width: 900px;
       background: #000;
     }
 
@@ -92,28 +148,28 @@
     @media (max-width: 700px) {
       .project-header { padding: 100px 20px 32px; }
       .video-wrap { margin: 0 0 60px; }
+      .project-back { left: 20px; top: 64px; padding: 6px 12px; font-size: 12px; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <a href="../../index.html" class="nav-logo">Tomáš Mašek</a>
+    <a href="../../../index.html" class="nav-logo">Tomáš Mašek</a>
     <ul class="nav-links">
-      <li><a href="../../index.html#work">Work</a></li>
-      <li><a href="../../index.html#blog">Blog</a></li>
-      <li><a href="../../index.html#about">About me</a></li>
-      <li><a href="../../index.html#contact">Contact</a></li>
+      <li><a href="../../../index.html#work">Work</a></li>
+      <li><a href="../../../index.html#about">About me</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
     </ul>
   </nav>
 
   <div class="project-header">
-    <a href="../../../video.html" class="project-back">Video</a>
-    <h1>Short documentary</h1>
+    <a href="../../../video.html" class="project-back">Back to Video</a>
+    <h1>TITULEK</h1>
     <div class="project-meta">
       <div class="project-meta-item">
         <span class="project-meta-label">Date</span>
-        <span class="project-meta-value">May 1, 2024</span>
+        <span class="project-meta-value">Mon D, YYYY</span>
       </div>
       <div class="project-meta-item">
         <span class="project-meta-label">Category</span>
@@ -121,19 +177,20 @@
       </div>
       <div class="project-meta-item">
         <span class="project-meta-label">Length</span>
-        <span class="project-meta-value">8 min</span>
+        <span class="project-meta-value">0 min</span>
       </div>
     </div>
     <p class="project-desc">
-      A mini-documentary about craftsmen from central Bohemia. Shot over two days, edited in DaVinci Resolve.
+      POPIS projektu.
     </p>
   </div>
 
-  <!-- VIDEO EMBED -->
-  <!-- Nahrad VIDEO_ID za skutecne YouTube ID z URL: youtube.com/watch?v=VIDEO_ID -->
+  <!-- VIDEO EMBED
+       Nahrad VIDEO_ID za skutecne YouTube ID z URL: youtube.com/watch?v=VIDEO_ID
+       VIDEO_ID musi byt stejne na vsech 4 mistech: tady, v og:image, twitter:image a ve schema -->
   <div class="video-wrap">
     <iframe
-      src="https://www.youtube.com/embed/VIDEO_ID?autoplay=0&rel=0&modestbranding=1"
+      src="https://www.youtube.com/embed/VIDEO_ID?autoplay=0&rel=0&modestbranding=1" title="TITULEK – video"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen>
     </iframe>
